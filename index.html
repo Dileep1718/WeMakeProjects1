@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeMakeProjects Studio | Elite Student Projects & Training</title>
+    <meta name="description" content="Discover elite, end-to-end student projects and training in AI/ML, IoT, and Web Development. We deliver high-scoring results with dedicated mentorship and complete documentation.">
+    <link rel="canonical" href="https://projectforge.studio/">
+    
+    <meta property="og:title" content="ProjectForge Studio | Projects that Score, Skills that Stick">
+    <meta property="og:description" content="End-to-end college projects in AI/ML, IoT, Web, Data, and more. We handle everything from concept to viva-ready documentation.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://projectforge.studio/">
+    <meta property="og:image" content="https://projectforge.studio/og-image-classic.png">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet"></noscript>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "WeMakeProjects Studio",
+      "url": "https://projectforge.studio/",
+      "logo": "https://projectforge.studio/logo.png",
+      "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "contact@projectforge.studio" },
+      "sameAs": []
+    }
+    </script>
+
+    <style>
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slide-in-left {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slide-in-right {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        :root {
+            --accent-color: #0d6efd; /* Classic Blue */
+            --accent-rgb: 13, 110, 253;
+            --accent-color-hover: #0b5ed7;
+            --bg-primary: #ffffff; /* White */
+            --bg-secondary: #f8f9fa; /* Off-white */
+            --text-primary: #212529; /* Dark Gray */
+            --text-secondary: #6c757d; /* Medium Gray */
+            --border-color: #dee2e6;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --spacing-unit: 8px;
+            font-size: 16px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-family: 'Inter', sans-serif; }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        h1, h2, h3 { font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; }
+        h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); }
+        h2 { font-size: clamp(2rem, 7vw, 3rem); margin-bottom: calc(var(--spacing-unit) * 4); }
+        p { color: var(--text-secondary); margin-bottom: calc(var(--spacing-unit) * 2); max-width: 65ch; }
+        a { color: var(--accent-color); text-decoration: none; transition: color 150ms; }
+        a:hover { color: var(--accent-color-hover); }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 calc(var(--spacing-unit) * 3); }
+        .section { padding: calc(var(--spacing-unit) * 12) 0; position: relative; overflow-x: hidden; }
+        .section-title, .section-subtext {
+            opacity: 0;
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+        .section-title.animate, .section-subtext.animate {
+            animation-delay: 0.2s;
+        }
+        .section-title { text-align: center; }
+        .section-subtext { max-width: 60ch; margin-left: auto; margin-right: auto; text-align: center; margin-top: calc(var(--spacing-unit) * -2); margin-bottom: calc(var(--spacing-unit) * 6); }
+        
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: calc(var(--spacing-unit) * 1.75) calc(var(--spacing-unit) * 5); border: 1px solid transparent; border-radius: var(--radius-md); font-weight: 700; font-size: 1rem; cursor: pointer; text-align: center; transition: all 250ms ease; }
+        .btn-primary { background-color: var(--accent-color); color: #ffffff; box-shadow: 0 4px 14px 0 rgba(var(--accent-rgb),0.25); }
+        .btn-primary:hover { background-color: var(--accent-color-hover); transform: translateY(-3px); box-shadow: 0 6px 20px 0 rgba(var(--accent-rgb),0.3); }
+        .btn-primary:disabled { background-color: #6c757d; color: #ffffff; cursor: not-allowed; transform: none; box-shadow: none; }
+        .btn-primary.is-success { background-color: #198754; }
+
+        header { position: sticky; top: 0; z-index: 1000; background-color: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); width: 100%; transition: all 200ms; border-bottom: 1px solid transparent; }
+        header.scrolled { box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-bottom: 1px solid var(--border-color); }
+        .header-content { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+        .logo { font-weight: 800; font-size: 1.3rem; color: var(--text-primary); }
+        .nav-desktop { display: none; }
+        .nav-mobile { display: block; }
+        .nav-toggle { background: none; border: none; cursor: pointer; z-index: 1001; }
+        .nav-toggle .icon-bar { display: block; width: 25px; height: 3px; background-color: var(--text-primary); margin: 5px 0; transition: all 0.3s; }
+        .nav-menu { position: fixed; top: 72px; left: 0; right: 0; background-color: var(--bg-primary); list-style: none; padding: 2rem; text-align: center; transform: translateY(-120%); transition: transform 0.3s ease-in-out; }
+        .nav-menu.is-open { transform: translateY(0); }
+        .nav-menu li { margin-bottom: 1.5rem; }
+        .nav-menu a { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
+
+        .hero { text-align: center; padding: calc(var(--spacing-unit) * 10) 0; position: relative; }
+        .hero h1 { opacity: 1; }
+        .hero .subheadline { font-size: 1.2rem; max-width: 65ch; margin: calc(var(--spacing-unit) * 3) auto calc(var(--spacing-unit) * 5); opacity: 0; animation: fade-in-up 0.8s ease-out 0.8s forwards; }
+        .hero .btn { opacity: 0; animation: fade-in-up 0.8s ease-out 1s forwards; }
+        .hero-spotlight {
+            position: absolute; top: 0; left: 0;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(var(--accent-rgb), 0.15) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none; transition: transform 0.1s ease-out; z-index: -1;
+        }
+
+        .trust-row { background-color: var(--bg-secondary); padding: calc(var(--spacing-unit) * 2.5) 0; }
+        .trust-items { display: flex; justify-content: center; flex-wrap: wrap; gap: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 4); font-weight: 500; color: var(--text-secondary); }
+        
+        #work { background-color: var(--bg-secondary); }
+        .project-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--spacing-unit); margin-bottom: calc(var(--spacing-unit) * 6); }
+        .filter-btn { background-color: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-secondary); padding: 10px 20px; border-radius: 99px; cursor: pointer; transition: all 200ms; }
+        .filter-btn:hover { background-color: #e9ecef; color: var(--text-primary); }
+        .filter-btn.active { background-color: var(--accent-color); color: #ffffff; border-color: var(--accent-color); font-weight: 700; }
+        
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: calc(var(--spacing-unit) * 4); perspective: 1000px; }
+        .project-card { background: var(--bg-primary); border-radius: var(--radius-lg); border: 1px solid var(--border-color); padding: calc(var(--spacing-unit) * 3); transition: all 300ms; opacity: 0; transform: translateY(30px); }
+        .project-card.animate { animation: fade-in-up 0.6s ease-out forwards; }
+        .project-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.12); border-color: rgba(var(--accent-rgb), 0.5); }
+        .project-card h3 { font-size: 1.3rem; margin-bottom: var(--spacing-unit); color: var(--text-primary); }
+        .project-card .outcome { font-size: 1rem; color: var(--accent-color); margin-bottom: calc(var(--spacing-unit) * 2); font-weight: 500; }
+        .project-card .tags { display: flex; gap: var(--spacing-unit); flex-wrap: wrap; }
+        .project-card .tag { background-color: #e9ecef; font-size: 0.8rem; padding: 5px 12px; border-radius: 99px; color: var(--text-secondary); font-weight: 500; }
+
+        .process-timeline { max-width: 800px; margin: 0 auto; position: relative; }
+        .process-item { padding: 20px 0; position: relative; width: 100%; opacity: 0; }
+        .process-item.animate { animation: fade-in-up 0.8s ease-out forwards; }
+        .process-content { padding: 20px; background-color: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); position: relative; }
+        .process-content h3 { color: var(--accent-color); margin-bottom: 1rem; }
+        .process-item::before { content: attr(data-step); position: absolute; left: -25px; top: 20px; width: 50px; height: 50px; border-radius: 50%; background-color: var(--accent-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; border: 4px solid var(--bg-secondary); }
+        .process-timeline::before { content: ''; position: absolute; width: 3px; background-color: var(--border-color); top: 20px; bottom: 20px; left: 0; }
+        .process-timeline { padding-left: 50px; }
+
+        #reviews { background-color: var(--bg-secondary); }
+        .testimonial-card { background: transparent; border: none; text-align: center; margin-bottom: 4rem; }
+        .testimonial-card blockquote { font-size: 1.3rem; font-weight: 500; color: var(--text-primary); margin-bottom: calc(var(--spacing-unit) * 3); }
+        .testimonial-card cite { font-style: normal; font-weight: 700; color: var(--accent-color); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: calc(var(--spacing-unit) * 3); }
+        .review-card { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem; }
+        .star-rating { color: #ffc107; margin-bottom: 1rem; }
+        .review-card p { font-style: italic; }
+        .review-card cite { font-style: normal; font-weight: 700; }
+        
+        .faq-item { border-bottom: 1px solid var(--border-color); }
+        .faq-question { width: 100%; background: none; border: none; text-align: left; padding: 1.5rem 0; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-icon { transition: transform 0.3s; font-size: 1.5rem; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .faq-answer p { padding: 0 0 1.5rem 0; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+        .faq-item.active .faq-answer { max-height: 200px; }
+
+        #training { background-color: var(--bg-secondary); }
+        .training-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: calc(var(--spacing-unit) * 4); perspective: 1000px; }
+        .training-card { background-color: var(--bg-primary); padding: calc(var(--spacing-unit) * 3); border-radius: var(--radius-lg); border: 1px solid var(--border-color); transition: transform 200ms, box-shadow 200ms, border-color 200ms; }
+        .training-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.12); border-color: rgba(var(--accent-rgb), 0.7); }
+        .training-card svg { width: 32px; height: 32px; color: var(--accent-color); margin-bottom: var(--spacing-unit) * 2; }
+        .training-card h3 { font-size: 1.2rem; margin-bottom: var(--spacing-unit); }
+
+        #contact { background: var(--bg-secondary); }
+        .contact-wrapper { max-width: 600px; margin: 0 auto; text-align: center; }
+        .form-group { margin-bottom: calc(var(--spacing-unit) * 2.5); text-align: left; }
+        .form-group label { display: block; font-weight: 500; margin-bottom: var(--spacing-unit); font-size: 1rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: calc(var(--spacing-unit) * 1.75); border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 1rem; font-family: inherit; transition: border-color 150ms, box-shadow 150ms; background-color: var(--bg-primary); color: var(--text-primary); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2); }
+        .form-group input.invalid, .form-group select.invalid { border-color: #dc3545; }
+        .error-message { color: #dc3545; font-size: 0.9rem; margin-top: 6px; display: none; }
+        .footer-microline { text-align: center; padding: calc(var(--spacing-unit) * 4) 0; font-size: 0.9rem; color: var(--text-secondary); border-top: 1px solid var(--border-color); margin-top: calc(var(--spacing-unit) * 8); }
+        
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 14px 28px; border-radius: var(--radius-md); color: #ffffff; font-weight: 700; z-index: 1001; opacity: 0; visibility: hidden; transition: all 300ms; }
+        .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, -20px); }
+        .toast.success { background-color: #198754; }
+        .toast.error { background-color: #dc3545; }
+        .toast.info { background-color: #0dcaf0; }
+
+        @media (min-width: 768px) {
+            .nav-desktop { display: block; }
+            .nav-mobile { display: none; }
+            .process-timeline { padding-left: 0; }
+            .process-timeline::before { content: none; }
+            .process-item { padding: 10px 40px; }
+            .process-item::before { content: none; }
+            .process-item.left { left: 0; }
+            .process-item.right { left: 50%; }
+            .process-timeline::after { content: ''; position: absolute; width: 3px; background-color: var(--border-color); top: 20px; bottom: 20px; left: 50%; margin-left: -1.5px; }
+            .process-item.left::before { content: " "; height: 0; position: absolute; top: 22px; width: 0; z-index: 1; right: 30px; border: medium solid var(--border-color); border-width: 10px 0 10px 10px; border-color: transparent transparent transparent var(--border-color); }
+            .process-item.right::before { content: " "; height: 0; position: absolute; top: 22px; width: 0; z-index: 1; left: 30px; border: medium solid var(--border-color); border-width: 10px 10px 10px 0; border-color: transparent var(--border-color) transparent transparent; }
+            .project-card:hover { transform: translateY(-8px) rotateX(5deg) rotateY(-5deg) scale(1.03); }
+            .training-card:hover { transform: translateY(-8px) rotateX(5deg) rotateY(-5deg) scale(1.03); }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">WeMakeProjects Studio</a>
+            <nav class="nav-desktop" aria-label="Main">
+                <a href="#work">Work</a>
+                <a href="#process">Process</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#training">Training</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="nav-mobile">
+                <button class="nav-toggle" aria-label="Open navigation">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#training">Training</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero container">
+            <div class="hero-spotlight"></div>
+            <h1 id="hero-headline">Projects that Score. Skills that Stick.</h1>
+            <p class="subheadline">We craft elite student projects in AI, IoT, and Web Development, delivering not just code, but the confidence for your future career.</p>
+            <a href="#contact" class="btn btn-primary">Begin Your Project Journey</a>
+        </section>
+
+        <section class="trust-row">
+            <div class="container trust-items">
+                <span>On-time Delivery</span><span>•</span>
+                <span>Plagiarism-Free Code</span><span>•</span>
+                <span>Full Viva Support</span><span>•</span>
+                <span>Docs + PPT Included</span>
+            </div>
+        </section>
+
+        <section id="work" class="section">
+            <div class="container">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="project-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="iot">IoT</button>
+                    <button class="filter-btn" data-filter="ml">AI/ML</button>
+                    <button class="filter-btn" data-filter="web">Web</button>
+                </div>
+                <div class="projects-grid" id="projects-grid-container">
+                    <!-- Projects will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+        
+        <section id="process" class="section">
+            <div class="container">
+                <h2 class="section-title">Our Collaborative Process</h2>
+                <div class="process-timeline">
+                    <div class="process-item left" data-step="1"><div class="process-content"><h3>Discovery & Planning</h3><p>We start with a deep dive into your requirements, college guidelines, and learning goals to craft a perfect project plan.</p></div></div>
+                    <div class="process-item right" data-step="2"><div class="process-content"><h3>Agile Development</h3><p>Our team develops the project in sprints, providing you with regular updates, code walkthroughs, and feedback sessions.</p></div></div>
+                    <div class="process-item left" data-step="3"><div class="process-content"><h3>Mentorship & Learning</h3><p>Throughout the build, we mentor you on the technologies used, ensuring you can confidently explain every line of code.</p></div></div>
+                    <div class="process-item right" data-step="4"><div class="process-content"><h3>Delivery & Viva Prep</h3><p>We hand over the complete project with docs, PPT, and provide full support and mock sessions for your viva.</p></div></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="reviews" class="section">
+            <div class="container">
+                <h2 class="section-title">What Our Students Say</h2>
+                <div class="testimonial-card">
+                    <blockquote>"The mentorship was the best part. I didn't just get a project; I actually learned the technology behind it. Scored the highest in my class!"</blockquote>
+                    <cite>— Priya S., SRM University</cite>
+                </div>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="star-rating">★★★★★</div>
+                        <p>"Flawless execution and delivery right on time. The documentation was perfect."</p>
+                        <cite>— Rohan K., VIT Vellore</cite>
+                    </div>
+                    <div class="review-card">
+                        <div class="star-rating">★★★★★</div>
+                        <p>"I was completely lost, and they helped me choose a great project and guided me through the entire process."</p>
+                        <cite>— Anjali M., Manipal University</cite>
+                    </div>
+                    <div class="review-card">
+                        <div class="star-rating">★★★★★</div>
+                        <p>"The viva support was a lifesaver. I went into my presentation with total confidence."</p>
+                        <cite>— Sameer P., RVCE Bangalore</cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="training" class="section">
+            <div class="container">
+                <h2 class="section-title">Learn. Build. Get Placed.</h2>
+                <p class="section-subtext">Beyond projects, we help students upskill in core technologies and prepare for placements.</p>
+                <div class="training-grid">
+                    <div class="training-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.136 12.006a8.25 8.25 0 0113.728 0M1.984 8.974a12 12 0 0119.032 0M12 18.75a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75h.008a.75.75 0 01-.75-.75v-.008a.75.75 0 01.75-.75h-.008zM12 4.5a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75h.008a.75.75 0 01-.75-.75v-.008a.75.75 0 01.75-.75h-.008z" /></svg>
+                        <h3>IoT Development</h3>
+                        <p>Hands-on with sensors, microcontrollers, and cloud platforms.</p>
+                    </div>
+                    <div class="training-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" /></svg>
+                        <h3>Programming Fundamentals</h3>
+                        <p>Write clean, efficient code in Java, Python, and C.</p>
+                    </div>
+                    <div class="training-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V5.75A2.25 2.25 0 0018 3.5H6A2.25 2.25 0 003.75 5.75v12.5A2.25 2.25 0 006 20.25z" /></svg>
+                        <h3>Full-Stack Web</h3>
+                        <p>Master frontend, backend, databases, and deployment.</p>
+                    </div>
+                    <div class="training-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+                        <h3>Placement Readiness</h3>
+                        <p>Mock interviews, aptitude, and resume guidance.</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: calc(var(--spacing-unit) * 6);">
+                    <a href="#contact" class="btn btn-primary">Join a Training Program</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="container" style="max-width: 800px;">
+                <h2 class="section-title">Common Questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question">How long does a project take?<span class="faq-icon">+</span></button>
+                        <div class="faq-answer"><p>Standard projects are typically delivered within 2-4 weeks. Complex projects may take longer, but we always agree on a timeline with you upfront.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What if I don't have a project idea?<span class="faq-icon">+</span></button>
+                        <div class="faq-answer"><p>No problem! That's very common. Based on your branch, interests, and college requirements, we'll suggest a list of high-impact, trending project ideas for you to choose from.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What is the cost?<span class="faq-icon">+</span></button>
+                        <div class="faq-answer"><p>Pricing varies based on project complexity. Fill out the contact form, and we'll provide a no-obligation quote within 24 hours. We offer flexible payment options for students.</p></div>
+                    </div>
+                     <div class="faq-item">
+                        <button class="faq-question">What do I get in the final delivery?<span class="faq-icon">+</span></button>
+                        <div class="faq-answer"><p>You receive the complete source code, a detailed project report (docs), a presentation (PPT), a video demonstration, and full support for your viva voce exam.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="section">
+        <div class="container contact-wrapper">
+            <h2>Ready to Start?</h2>
+            <p>Fill the form below. If you don’t have a problem statement, leave it blank—we’ll help you choose the perfect one.</p>
+            <form id="contactForm" novalidate style="margin-top: calc(var(--spacing-unit) * 5);">
+                <div class="form-group"><label for="interest">I am interested in</label><select id="interest" name="interest" required><option value="Project">A Project</option><option value="Training">A Training Program</option><option value="Both">Both Project & Training</option></select></div>
+                <div class="form-group"><label for="fullName">Full Name</label><input type="text" id="fullName" name="name" required maxlength="80"><div class="error-message" id="nameError"></div></div>
+                <div class="form-group"><label for="email">College Email</label><input type="email" id="email" name="email" required><div class="error-message" id="emailError"></div></div>
+                <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" required><div class="error-message" id="phoneError"></div></div>
+                <div class="form-group"><label for="year">Year</label><select id="year" name="year" required><option value="">Select your year</option><option value="1st Year">1st Year</option><option value="2nd Year">2nd Year</option><option value="3rd Year">3rd Year</option><option value="4th Year">4th Year</option><option value="5th Year/PG">5th Year/PG</option></select><div class="error-message" id="yearError"></div></div>
+                <div class="form-group"><label for="problemStatement">Problem Statement (optional)</label><textarea id="problemStatement" name="problem" placeholder="Paste your idea here, or leave blank for our suggestions." maxlength="1200"></textarea></div>
+                <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+                <div class="checkbox-group" style="display: flex; align-items: center; gap: 12px; margin: 24px 0;"><input type="checkbox" id="consent" name="consent" required style="width: 1.2em; height: 1.2em;"><label for="consent" style="margin:0; font-weight: 400; color: var(--text-secondary);">I agree to be contacted via phone/WhatsApp/email about my project.</label></div>
+                <div class="error-message" id="consentError" style="text-align: left;"></div>
+                <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-unit);">Get a Callback</button>
+            </form>
+        </div>
+        <div class="footer-microline">© <span id="currentYear"></span> WeMakeProjects — Your Success, Delivered.</div>
+    </footer>
+
+    <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const CONFIG = {
+            GOOGLE_SHEET_URL: "https://script.google.com/macros/s/AKfycbyixmi1RpniygNrEk6YJGGG2sfKRy8iiZSew3PfCKD2kEf57rrwpUQbNsBkGmzjzLCDXw/exec",
+        };
+
+        const projectsData = [
+            { title: "Smart City Waste Bin", outcome: "“Cut collection trips by 32%”", tags: ["IoT", "ESP32", "Cloud"], category: "iot" },
+            { title: "Stock Price Predictor", outcome: "“Achieved 85% directional accuracy”", tags: ["LSTM", "AI/ML"], category: "ml" },
+            { title: "Smart Irrigation System", outcome: "“Reduced water usage by 40%”", tags: ["Arduino", "Sensors"], category: "iot" },
+            { title: "Facial Recognition Lock", outcome: "“Latency under 300ms”", tags: ["Vision", "Edge AI"], category: "ml iot" },
+            { title: "E-commerce Platform", outcome: "“Full-featured with payment gateway”", tags: ["React", "Node.js"], category: "web" },
+            { title: "Sentiment Analysis Tool", outcome: "“Analyzed social media trends”", tags: ["NLP", "Python"], category: "ml" },
+            { title: "Home Automation System", outcome: "“Control lights & fans remotely”", tags: ["IoT", "Blynk"], category: "iot" },
+            { title: "Live Tutoring Platform", outcome: "“Supported 50+ concurrent users”", tags: ["WebRTC", "Socket.io"], category: "web" },
+            { title: "Crop Disease Detection", outcome: "“Achieved 95% accuracy”", tags: ["CNN", "TensorFlow"], category: "ml" },
+            { title: "Aquarium pH Control", outcome: "“Auto-maintains pH 6.8–7.2”", tags: ["NodeMCU", "Automation"], category: "iot" },
+            { title: "Placement Match Portal", outcome: "“Match rate +28%”", tags: ["Web", "Database"], category: "web" },
+            { title: "Biogas Monitor", outcome: "“Threshold alerts + cloud log”", tags: ["Sensors", "Alerts"], category: "iot" },
+            { title: "Movie Recommendation Engine", outcome: "“Personalized user suggestions”", tags: ["AI/ML", "Collaborative Filtering"], category: "ml" },
+            { title: "Portfolio Builder App", outcome: "“Create and deploy a personal site”", tags: ["Web", "JavaScript"], category: "web" },
+            { title: "GPS Asset Tracker", outcome: "“Real-time location monitoring”", tags: ["IoT", "GPS Module"], category: "iot" }
+        ];
+
+        const projectsGrid = document.getElementById('projects-grid-container');
+        
+        function renderProjects(filter = 'all') {
+            projectsGrid.innerHTML = '';
+            const filteredProjects = filter === 'all' ? projectsData : projectsData.filter(p => p.category.includes(filter));
+            
+            filteredProjects.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                card.dataset.category = project.category;
+                
+                const tagsHtml = project.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+                
+                card.innerHTML = `
+                    <h3>${project.title}</h3>
+                    <p class="outcome">${project.outcome}</p>
+                    <div class="tags">${tagsHtml}</div>
+                `;
+                projectsGrid.appendChild(card);
+            });
+            document.querySelectorAll('.project-card').forEach(el => observer.observe(el));
+        }
+
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20));
+
+        const heroHeadline = document.getElementById('hero-headline');
+        const text = heroHeadline.textContent;
+        heroHeadline.innerHTML = '';
+        text.split(' ').forEach((word, wordIndex) => {
+            const wordWrapper = document.createElement('span');
+            wordWrapper.style.display = 'inline-block';
+            wordWrapper.style.marginRight = '0.25em';
+            word.split('').forEach((char, charIndex) => {
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.style.display = 'inline-block';
+                span.style.opacity = '0';
+                span.style.transform = 'translateY(20px)';
+                span.style.transition = `opacity 0.5s ease ${wordIndex * 0.1 + charIndex * 0.03}s, transform 0.5s ease ${wordIndex * 0.1 + charIndex * 0.03}s`;
+                wordWrapper.appendChild(span);
+                setTimeout(() => {
+                    span.style.opacity = '1';
+                    span.style.transform = 'translateY(0)';
+                }, 100);
+            });
+            heroHeadline.appendChild(wordWrapper);
+        });
+
+        const spotlight = document.querySelector('.hero-spotlight');
+        const heroSection = document.querySelector('.hero');
+        heroSection.addEventListener('mousemove', (e) => {
+            const rect = heroSection.getBoundingClientRect();
+            spotlight.style.transform = `translate(${e.clientX - rect.left - spotlight.offsetWidth / 2}px, ${e.clientY - rect.top - spotlight.offsetHeight / 2}px)`;
+        });
+
+        const animatedElements = document.querySelectorAll('.section-title, .section-subtext, .process-item, .review-card, .training-card, .faq-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        animatedElements.forEach(el => observer.observe(el));
+
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const filterContainer = document.querySelector('.project-filters');
+        filterContainer.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON') return;
+            const filter = e.target.dataset.filter;
+            filterContainer.querySelector('.active').classList.remove('active');
+            e.target.classList.add('active');
+            renderProjects(filter);
+        });
+        
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('is-open');
+        });
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navMenu.classList.remove('is-open'));
+        });
+        
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        renderProjects();
+
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formFields = {
+            interest: form.querySelector('#interest'),
+            name: form.querySelector('#fullName'),
+            email: form.querySelector('#email'),
+            phone: form.querySelector('#phone'),
+            year: form.querySelector('#year'),
+            consent: form.querySelector('#consent'),
+            honeypot: form.querySelector('[name="website"]')
+        };
+        
+        const validationRules = {
+            name: (v) => v.trim() !== '',
+            email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+            phone: (v) => /^[6-9]\d{9}$/.test(v.trim()),
+            year: (v) => v !== '',
+            interest: (v) => v !== '',
+            consent: (c) => c
+        };
+
+        const showToast = (message, type = 'info', duration = 4000) => {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast show ${type}`;
+            setTimeout(() => { toast.className = 'toast'; }, duration);
+        };
+
+        const toggleError = (field, name, isValid) => {
+            const errorEl = document.getElementById(`${name}Error`);
+            const errorMessages = { name: "Full name is required.", email: "A valid email is required.", phone: "A valid 10-digit phone number is required.", year: "Please select your year.", consent: "You must agree to be contacted." };
+            if (isValid) {
+                field.classList.remove('invalid');
+                if (errorEl) errorEl.style.display = 'none';
+            } else {
+                field.classList.add('invalid');
+                if (errorEl && errorMessages[name]) {
+                    errorEl.textContent = errorMessages[name];
+                    errorEl.style.display = 'block';
+                }
+            }
+        };
+
+        const validateForm = () => {
+            let isValid = true;
+            for (const key in formFields) {
+                if (validationRules[key]) {
+                    const field = formFields[key];
+                    const value = field.type === 'checkbox' ? field.checked : field.value;
+                    const fieldIsValid = validationRules[key](value);
+                    toggleError(field, key, fieldIsValid);
+                    if (!fieldIsValid) isValid = false;
+                }
+            }
+            return isValid;
+        };
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const lastSubmit = parseInt(localStorage.getItem('pf_last_submit') || '0');
+            if (Date.now() - lastSubmit < 10000) {
+                showToast("Please wait before submitting again.", "error"); return;
+            }
+            if (formFields.honeypot.value) return;
+            if (!validateForm()) {
+                showToast("Please fix the errors to continue.", "error"); return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            const formData = {
+                interest: formFields.interest.value,
+                name: formFields.name.value.trim(),
+                email: formFields.email.value.trim(),
+                phone: formFields.phone.value.trim(),
+                year: formFields.year.value,
+                problem: form.querySelector('#problemStatement').value.trim().replace(/<[^>]*>?/gm, ''),
+            };
+
+            try {
+                if (await sendData(formData)) {
+                    showToast("Success! Your form has been submitted.", "success");
+                    form.reset();
+                    submitBtn.classList.add('is-success');
+                    submitBtn.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" style="width:20px; height:20px; display:inline-block; vertical-align:middle; margin-right:8px;" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                        </svg>
+                        Submitted!
+                    `;
+                    setTimeout(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('is-success');
+                        submitBtn.innerHTML = 'Get a Callback';
+                    }, 4000);
+                } else { 
+                    throw new Error("Data send failed"); 
+                }
+            } catch (error) {
+                queueSubmission(formData);
+                showToast("Submission saved offline. We'll send it when you're back online.", "info");
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Get a Callback';
+            } finally {
+                localStorage.setItem('pf_last_submit', Date.now().toString());
+            }
+        });
+
+        const sendData = async (data) => {
+            console.log("Attempting to send data to Google Sheet:", data);
+            if (!CONFIG.GOOGLE_SHEET_URL.includes('google.com')) {
+                console.error("Google Sheet URL is not configured.");
+                return false;
+            }
+            try {
+                const response = await fetch(CONFIG.GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify(data),
+                    headers: { "Content-Type": "text/plain;charset=utf-8" }
+                });
+                console.log("Data sent to Google Sheet proxy.");
+                return true;
+            } catch (error) { 
+                console.error("Fetch error:", error);
+                return false; 
+            }
+        };
+
+        const queueSubmission = (data) => {
+            try {
+                const queue = JSON.parse(localStorage.getItem('pf_lead_queue')) || [];
+                queue.push(data);
+                localStorage.setItem('pf_lead_queue', JSON.stringify(queue));
+            } catch (error) { console.error("Failed to queue submission:", error); }
+        };
+
+        const flushQueue = async () => {
+            let queue;
+            try { queue = JSON.parse(localStorage.getItem('pf_lead_queue')) || []; } catch { queue = []; }
+            if (queue.length === 0 || !navigator.onLine) return;
+            
+            const remainingItems = [];
+            for (const item of queue) {
+                if (!(await sendData(item))) remainingItems.push(item);
+                else showToast("A previously saved submission was sent.", "success");
+            }
+            localStorage.setItem('pf_lead_queue', JSON.stringify(remainingItems));
+        };
+
+        setInterval(flushQueue, 15000);
+        window.addEventListener('online', flushQueue);
+        flushQueue();
+    });
+    </script>
+</body>
+</html>
